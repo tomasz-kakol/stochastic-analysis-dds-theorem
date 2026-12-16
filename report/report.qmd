@@ -1,0 +1,135 @@
+---
+title: "Twierdzenie Dambisa-Dubinsa-Schwarza: Opracowanie teoretyczno-symulacyjne"
+subtitle: "Projekt - Analiza stochastyczna, Instytut Matematyczny UWR"
+author: "Tomasz Kąkol"
+format:
+  pdf:
+    pdf-engine: pdflatex
+    documentclass: article
+    toc: true
+    toc-title: "Spis treści"
+    number-sections: true
+    geometry:
+      - margin=2.5cm
+    header-includes:
+      - \usepackage{dsfont}
+      - \usepackage{tikz}
+      - \usepackage{amssymb}
+      - \usepackage{amsfonts}
+---
+
+\textcolor{red}{Tekst na czerwono to jedynie tymczasowe komentarze, np. opisujące to co zamierzam jeszcze napisać/rozważyć.}
+
+\newpage
+
+# Wprowadzenie
+
+Celem projektu jest opracowanie twierdzenia Dambisa-Dubinsa-Schwarza (DDS) zarówno od strony teoretycznej (część pierwsza) jak i praktycznej (część druga). Rozpoczniemy od przedstawienia dokładnej treści twierdzenia oraz krótkiego omówienia wynikających z niego dwóch głównych wniosków. Następnie, po wprowadzeniu definicji najważniejszych pojęć związanych z twierdzeniem przedstawimy jego dowód, po czym przedstawimy kilka czysto teoretycznych przykładów jego zastosowania. W drugiej części projektu skupimy się na praktycznych zastosowaniach twierdzenia DDS. Zaczniemy od prostych eksperymentów symulacyjnych-statystycznych, które pozwolą nam zweryfikować poprawność twierdzenia w pewnym konkretnym przypadku. Następnie, rozważymy problem estymacji rozkładów czasów wyjścia pewnych procesów stochastycznych i wyjaśnimy (wraz z obrazującymi to symulacjami) jak twierdzenie DDS może zostać zaaplikowane w tym kontekście.
+
+# Część teoretyczna
+
+W tym rozdziale skupimy się na części teoretycznej projektu. Zaczniemy od przedstawienia treści twierdzenia Dambisa-Dunbisa-Schwarza oraz jego krótkiego omówienia. Następnie, po przypomnieniu najważniejszych pojęć związanych z twierdzeniem udowodnimy je oraz przedstawimy kilka przykładów jego teoretycznych zastosowań.
+
+## Twierdzenie Dambisa-Dubinsa-Schwarza
+
+Poniżej przedstawiamy sedno projektu - treść twierdzenia Dambisa-Dubinsa-Schwarza.
+
+\textbf{Twierdzenie Dambisa-Dubinsa-Schwarza (DDS).} Niech $M = (M_t)_{t \ge 0}$ będzie ciągłym lokalnym martyngałem adaptowalnym do filtracji $(\mathcal{F}_t)_{t \ge 0}$ takim, że 
+\begin{flalign*}
+\;\;\; 1.\quad & M_0 = 0 & \\
+\;\;\; 2.\quad & \langle M \rangle_{\infty} = \lim_{t \to \infty}\langle M \rangle_t = \infty \quad \text{p.w.} &
+\end{flalign*}
+Wówczas, dla rodziny czasów zatrzymania zdefiniowanych przez
+$$
+T_t = \inf \{s \ge 0: \langle M \rangle_s > t \} = \langle M \rangle_t^{-1}
+$$
+czyli uogólnionej odwrotności procesu $\langle M \rangle$, zachodzi
+\begin{flalign*}
+\;\;\; 1.\quad & B = (M_{\langle M \rangle_t^{-1}})_{t \ge 0} \; \text{ jest ruchem Browna względem filtracji } (\mathcal{F}_{T_t})_{t \ge 0} & \\
+\;\;\; 2.\quad & M = (B_{\langle M \rangle_t})_{t \ge 0} &
+\end{flalign*}
+
+Choć na pierwszy rzut oka twierdzenie DDS może wydawać się wynikiem czysto abstrakcyjnym, w rzeczywistości mówi ono niezwykle wiele o bardzo szerokiej klasie procesów stochastycznych. W szczególności zauważmy, że wynika z niego następujący wniosek - wyobraźmy sobie pewien proces stochastyczny startujący z zera, będący martyngałem (czyli również martyngałem lokalnym), którego zmienność w czasie się nie stabilizuje (tj. wraz ze wzrostem czasu wartości procesu intensywnie się zmieniają). Wówczas, jak mówi twierdzenie DDS, jeśli odpowiednio 'przeskalujemy czas' tego procesu, to okaże się, że jest on nieodróżnialny od ruchu Browna (punkt 1. twierdzenia DDS). Ponadto, twierdzenie DDS mówi, że wartości takiego procesu możemy odtworzyć, jeśli tylko znamy formułę na wspomniane odpowiednie 'skalowanie czasu' i dysponujemy ruchem Browna (punkt 2. twierdzenia DDS).
+
+Jak zatem widzimy, twierdzenie DDS jest niezwykle mocnym wynikiem. Jak zobaczymy w części drugiej projektu, jest ono nie tylko istotne z punktu widzenia teorii, ale ma również ciekawe zastosowania w teorii matematyki finansowej.
+
+### Kluczowe pojęcia z teorii prawdopodobieństwa
+
+Zanim przejdziemy do dowodu, przedstawimy definicje oraz intuicje stojące za trzema ważnymi pojęciami występującymi w treści twierdzenia DDS - pojęcia martyngału lokalnego, procesu nawiasów skośnych (wahania kwadratowego) oraz $\sigma-$ciała związanego z czasem zatrzymania.
+
+\textbf{Definicja.} Proces stochastyczny $M = (M_t)_{t \ge 0}$ adaptowalny do filtracji $(\mathcal{F}_t)_{t \ge 0}$ jest martyngałem lokalnym, jeśli istnieje rosnący ciąg czasów zatrzymania $(\tau_n)_{n \ge 1}$ taki, że:
+\begin{flalign*}
+\;\;\; 1.\quad & \tau_n \to \infty \text{ p.w.} & \\
+\;\;\; 2.\quad & \text{dla każdego } n \text{ zatrzymany proces } (M_{t \land \tau_n})_{t \ge 0} \text{ jest martyngałem względem filtracji } (\mathcal{F}_t)_{t \ge 0}&
+\end{flalign*}
+
+\textcolor{red}{Tu jakieś krótkie wyjaśnienie dlaczego rozważamy w ogóle martyngały lokalne, czym mogą się różnić od klasycznych martyngałów, itd.}
+
+\textbf{Definicja.} Proces stochastyczny $M = (M_t)_{t \ge 0}$ ma skończone wahanie kwadratowe, jeżeli istnieje proces stochastyczny $\langle M \rangle = (\langle M \rangle_t)_{t \ge 0}$ taki, że dla dowolnego $t > 0$ i dowolnego normalnego ciągu podziałów $(\mathcal{P}_n)_{n \in \mathbb{N}}$ odcinka $[0, t]$ zachodzi
+$$
+\sum_{k = 0}^{n - 1}(M_{t_{k + 1}} - M_{t_{k}})^2 = \sum_{k = 0}^{n - 1}(\Delta M_{k})^2 \;\; \underset{\mathbb{P}}{\overset{n \to \infty}{\longrightarrow}} \;\;\langle M \rangle_t
+$$
+proces $\langle M \rangle$ nazywać będziemy również procesem nawiasów skośnych.
+
+\textcolor{red}{Tu jakieś krótkie uzasadnienie co opisuje proces nawiasów skośnych, w szczególności jak odnosi się do zmienności procesu w czasie}
+
+\textbf{Definicja.} Dla czasu zatrzymania $\tau$ (będącego czasem zatrzymania względem filtracji $(\mathcal{F}_t)_{t \ge 0}$) definiujemy
+$$
+\mathcal{F}_\tau = \{A \in \mathcal{F}_\infty : \forall t \ge 0 \; A \; \cap \; \{\tau \le t \} \in \mathcal{F}_t \}
+$$
+gdzie $\mathcal{F}_\infty = \sigma (\bigcup_{t \ge 0} \mathcal{F}_t)$.
+
+\textcolor{red}{Tu jakieś krótkie uzasadnienie dlaczego potrzebna nam jest taka definicja}
+
+### Dowód twierdzenia DDS
+
+\textcolor{red}{Treść dowodu twierdzenia DDS}
+
+\textbf{Lemat.} Lemat płaski
+
+## Przykłady wykorzystania twierdzenia DDS
+
+\textbf{Przykład 1.} Niech $M = \alpha W$ gdzie $\alpha > 0$ jest pewną stałą, a $W = (W_t)_{t \ge 0}$ jest ruchem Browna. Wówczas, ponieważ $\langle W \rangle_t = t$, to $\langle M \rangle_t = \alpha^2 t$, więc $\lim_{t \to \infty} \langle M \rangle_t = \infty$, czyli proces $M$ spełnia wymagania z twierdzenia DDS. Ponieważ uogólniona odwrotność procesu $\langle M \rangle_t$ wynosi $T_t = \alpha^{-2}t$, więc z twierdzenia DDS mamy wniosek, że proces
+$$
+B = (M_{T_t})_{t \ge 0} = (\alpha W_{\alpha^{-2}t})_{t \ge 0}
+$$
+jest ruchem Browna względem filtracji $(\mathcal{F}_{T_t})_{t \ge 0}$. Otrzymaliśmy zatem znaną własność samopodobności ruchu Browna.
+
+\textbf{Przykład 2. } Niech $M = (\int_{0}^t W_s dW_s)_{t \ge 0}$ gdzie $W = (W_t)_{t \ge 0}$ jest ruchem Browna. Wówczas, ponieważ $\langle M \rangle_t = \int_0^t W_s^2 ds$ \textcolor{red}{(to jeszcze uzasadnie później)},  więc $\lim_{t \to \infty} \langle M \rangle_t = \infty$, czyli proces $M$ spełnia wymagania z twierdzenia DDS. ...
+
+\textbf{Przykład 3. } \textcolor{red}{Kolejny przykład, jaki chcę tu omówić to jakiś mocno związany z całką stochastyczną. W powyższym przypadku już ona występuje, ale w dość prostej postaci. Postaram się tu znaleźć/wymyślić coś ciekawego pod względem całki właśnie.}
+
+
+# Część symulacyjna
+
+## Statystyczna weryfikacja poprawności twierdzenia DDS
+
+\textcolor{red}{Statystyczna weryfikacja poprawności twierdzenia DDS - weźmiemy jakiś nietrywialny przykład procesu spełniającego wymagania twierdzenia DDS, wysymulujemy jego trajektorie, odwrócimy proces nawiasów skośnych oraz w oparciu o testy statystyczne (normalność rozkładu, stacjonarność i niezależność przyrostów) sprawdzimy czy taki proces z 'przeskalowanym zegarem' jest ruchem Browna}
+
+## Problem estymacji czasów wyjścia
+
+\textcolor{red}{Problem estymacji czasów wyjścia - w teorii wyceny instrumentów pochodnych, np. wyceny tak zwanych opcji barierowych, często interesuje nas prawdopodobieństwo tego, że dany proces stochastyczny przekroczy pewną dozwoloną wartość (barierę). Ze względu na możliwość symulowania procesów jedynie w dyskretnych chwilach, wyznaczanie rozkładu czasu trafienia procesu w barierę jest obarczone sporym błędem, ale okazuje się, że twierdzenie DDS można zastosować tak, żeby próbkować znacznie dokładniej (przez branie pod uwagę procesu nawiasów skośnych, który pozwala lepiej wyłapać kiedy oryginalny proces jest najbardziej zmienny). Jeszcze nie do końca w tej kwestii wszystko rozumiem, więc na razie zaczynam od przestudiowania dowodu twierdzenia DDS.}
+
+\textcolor{red}{Procesy stochastyczne, które w tym punkcie chciałem rozważyć to w szczególności procesy zadane stochastycznymi równania różniczkowymi. W finansach najczęściej rozważa się geometryczny ruch Browna:
+$$
+dS_t = \mu S_t dt + \sigma S_t dB_t
+$$
+ale przez to, że on ma analityczne rozwiązanie to rozważanie takiego problemu może być mniej ciekawe, więc może rozważe jakieś bardziej skomplikowane procesy.}
+
+
+
+# Odwtorzenie wyników i źródła
+
+## Odtworzenie wyników
+
+\textcolor{red}{Opis jak odwtorzyć wyniki.}
+
+## Źródła
+
+\textit{Brownian Motion and Stochastic Calculus} -  I. Karatzas & S. Shreve, Springer
+
+\textit{Brownian Motion, Martingales and Stochastic Calculus} - Jean-François Le Gall, Springer
+
+\textit{Analiza Stochastyczna} - Piotr Dyszewski (skrypt)
+
+https://djalil.chafai.net/blog/2021/01/20/back-to-basics-the-dubins-schwarz-theorem/
